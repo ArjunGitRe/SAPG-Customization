@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Store Hours Information</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 20px;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+        }
+
+        #searchBox {
+            flex: 1; /* Take up remaining space */
+        }
+
+        #doctorSearch {
+            margin-left: auto; /* Adjust button to the right side of searchBox */
+            margin-right: 20px; /* Add space after the button */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="row height100Percent marginLeft20">
+        <!-- Main content -->
+        <div class="col grow">
+            <h2 class="marginTop8 marginBottom8">Planet Information</h2>
+            <div class="search-container">
+                <input type="text" id="searchBox" placeholder="Search...">
+                <button id="doctorSearch" class="iconSearch"></button>
+            </div>
+            
+            <div id="normalCustomersDataList" class="col grow"></div>
+            
+        </div>
+    </div>
+</body>
+</html>

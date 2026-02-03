@@ -1,0 +1,25 @@
+﻿ CREATE  PROCEDURE EXT.INSERTTHRESHOLDVOUCHERREDEEMED
+(
+    @transactionId Nvarchar(44) ,
+    @voucherCode NVARCHAR(255),
+    @redeemedStore NVARCHAR(255),
+    @redeemedTerminal NVARCHAR(255),
+    @dataAreaId NVARCHAR(10),
+    @voucherRedeemed BIT
+)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Insert into TSCTHRESHOLDVOUCHERCOUPONREDEEMED
+    INSERT INTO [ext].[TSCTHRESHOLDVOUCHERCOUPONREDEEMED]
+    ([REDEEMEDTRANSACTIONID], [VOUCHERCODE], [REDEEMEDSTORE], [REDEEMEDTERMINAL], [DATAAREAID])
+    VALUES
+    (@transactionId, @voucherCode, @redeemedStore, @redeemedTerminal, @dataAreaId);
+
+    -- Update TSCTHRESHOLDVOUCHERCOUPON
+    UPDATE [ext].[TSCTHRESHOLDVOUCHERCOUPON]
+    SET VOUCHERREDEEMED = @voucherRedeemed
+    WHERE VOUCHERCODE = @voucherCode
+    AND DATAAREAID = @dataAreaId;
+END

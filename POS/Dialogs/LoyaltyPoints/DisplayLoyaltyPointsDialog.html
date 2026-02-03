@@ -1,0 +1,117 @@
+﻿﻿
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Loyalty Display Dialog</title>
+    <style>
+        .inputDiv {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div tabindex="-1" class="dialogContainer2 row">
+        <div class="col grow marginTop20"></div>
+        <div class="col grow marginTop0 width100Percent">
+            <div class="row no-shrink dialogTitlePlacehoder"><div class="marginTop0"></div><div class="col grow"></div><div tabindex="-1"></div></div><div class="subTitle padLeft16 padRight16 padBottom16"></div><div class="padLeft16 padRight16 padBottom16 no-shrink" style="display: none"><div class="h4 message"></div></div><div class="marginTop0"></div>
+           <form autocomplete="off" class="col grow padBottom2">
+                <div class="grow col scrollY">
+
+                    <!-- Dialog content -->
+                    <div class="padLeft16 padRight16">
+                        <div class="row grow">
+                            <div class="col h1 bottomLeft">Points</div>
+                            <div class="col h1 bottomRight textRight grow" data-bind="text:loyaltyBalancePoint"></div>
+                        </div>
+                    </div>
+                    <div class="padTop8 no-shrink grow padLeft16 padRight16">
+                        <div class="line-separator"></div>
+                    </div>
+
+                    <!-- Script for the following div tag -->
+
+
+                    <div class="scrollY col grow padLeft16 padRight16">
+                        <!-- Loyalty Programs with Balances -->
+                        <div class="shrink">
+                            <div class="col padTop20 marginRight4">
+                                <!-- Reward point icon and label-->
+                                <div class="row">
+
+                                    <div class="label wrap ratio1 textLeft iconPageList centerY primaryFontColor height24 padTop4" role="img" data-bind="resx: { ariaLabel: 'string_293' }" aria-label="Balance will not be expiring."></div>
+
+
+                                    <div class="h5 wrap ratio9" data-bind="text: Description"></div>
+                                </div>
+
+                                <div class="row centerY padTop8">
+                                    <div class="col bottomLeft grow ratio5">
+                                        <div class="margin0 h4 bold wrap">Available</div>
+                                        <div class="margin0 h6 textTransformNone opacity60 wrap secondaryFontColor" data-bind="text:currentDateAsOf">as of 10/13/2023</div>
+                                      <!--  <div class="margin0 h4 bold wrap">Currency amount</div>-->
+                                        <!--<div class="margin0 h6 textTransformNone opacity60 wrap secondaryFontColor" data-bind="text:currentDateAsOf">as of 10/13/2023</div>-->
+                                    </div>
+                                    <div class="col grow ratio5 marginRight8">
+                                        <div class="margin0 h5 wrap textRight bold" data-bind="text:availableActivePoint"></div>
+                             <!--           <div class="margin0 h5 wrap textRight bold" data-bind="text:currencyAmount"></div>-->
+                                    </div>
+                                </div>
+                                <div class="row centerY padTop8">
+                                    <div class="col bottomLeft grow ratio5">
+                                        <div class="margin0 h4 bold wrap">Currency amount</div>
+                                        <div class="margin0 h6 textTransformNone opacity60 wrap secondaryFontColor"></div>
+                                    </div>
+                                    <div class="col grow ratio5 marginRight8">
+                                        <div class="margin0 h5 wrap textRight bold" data-bind="text:currencyAmount"></div>
+                                    </div>
+                                </div>
+
+                                <!--<div class="row centerY padTop8">
+                                    <div class="col bottomLeft grow ratio5">
+                                        <div class="margin0 h4 bold wrap">Expiring</div>
+                                        <div class="margin0 h6 textTransformNone opacity60 wrap secondaryFontColor">within 30 days</div>
+                                    </div>
+                                    <div class="col grow ratio5 marginRight8">
+                                        <div class="margin0 h5 wrap textRight bold" data-bind="text:expiringDatePoint"></div>
+                                    </div>
+                                </div>-->
+                            </div>
+                        </div>
+                       <!--  Loyalty Programs with Highest Active Loyalty Card Tiers 
+                         Only show this subtitle and list of cards if there are objects in the loyaltyProgramsWithHighestActiveLoyaltyTiers array -->
+                        <div class="shrink">
+                            <div class="h4 marginTop40">Program details</div>
+                                <div class="grow marginTop12 cardBorderTop cardBorderBottom cardBorderLeft cardBorderRight">
+                                    <div class="h3 ellipsis height52 pad12 grow cardBorderBottom" data-bind="text: loyaltyGroupName"></div>
+                                    
+                                    <div class="height60 pad12 padTop8">
+                                        <div class="h5 ellipsis margin0" data-bind="foreach: loyaltyCardTierTierId">
+                                            <div style="padding:1px" data-bind="text: $data"></div>
+                                        </div>
+                                        <div class="row marginTop0">
+                                            <div class="col grow ratio5 margin0">
+                                                <div class="margin0 h6 ellipsis textTransformNone opacity60 wrap secondaryFontColor textLeft" style="font-size: 3.2em;">
+                                                    Start: <span data-bind="text: validFromDisplayText"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col grow ratio5 margin0">
+                                                <div class="margin0 h6 ellipsis textTransformNone opacity60 wrap secondaryFontColor textRight" style="font-size: 3.2em;">
+                                                    End: <span data-bind="text: validToDisplayText"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+           </form>
+        </div><div class="col grow marginTop12"></div>
+    </div>
+
+</body>
+</html>
+
+

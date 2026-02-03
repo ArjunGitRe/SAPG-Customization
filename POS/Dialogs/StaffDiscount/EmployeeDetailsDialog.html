@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Employee Discount Details</title>
+</head>
+<body>
+    <div class="EmployeeDetailsDialog col grow">
+        <div data-bind="visible: showData">
+            <br>
+            <br>
+            <br>
+            <div class="padTop10 h4" type="text">
+                Employee Name : <span data-bind="text: employeeName" />
+            </div>
+            <br>
+            <br>
+            <div class="padTop10 h4" type="text">
+                Employee Id : <span data-bind="text: employeeId" />
+            </div>
+            <br>
+            <br>
+            <br>
+            <div class="padTop10 h4" type="text">
+                Last Transaction Value : <span data-bind="text: lastTransactionValue" />
+            </div>
+            <br>
+            <br>
+            <div class="padTop10 h4" type="text">
+                Last Transaction Date : <span data-bind="text: lastTransactionDate" />
+            </div>
+            <br>
+            <br>
+            <div class="padTop10 h4" type="text">
+                Remaining Balance  : <span data-bind="text: balance" />
+            </div>
+            <br>
+        </div>
+        <div data-bind="visible: showNoData">
+            <br>
+            <br>
+            <br>
+            <div class="padTop10 h4" type="text">
+                Staff details not found
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+﻿.SearchCustomerCSS {
+    color: red;
+    background-color: beige;
+    align-self: center;
+}
+.refinerList > div {
+    margin-top: 2em;
+    flex: 0 1 auto !important;
+}
+
+.refinerControlView {
+    height: 100%;
+}
+.refinerList {
+    height: inherit;
+}
+
+.refinerControlView .buttonWidth {
+    width: 100%;
+}
+
+.refinerControlView .buttonBorderColor {
+    border-color: rgba(0, 0 ,0 ,1) !important;
+}
+
+.refinerControlView .accentBackground, .refinerControlView .secondaryBackgroundColor{
+    color: #fff !important;
+}
+
+.refinerButtonContainer{
+    margin:0;
+    width:100%;
+}
+
+
+.refinerDialog #clearRefiners, .refinerDialog #addRefiner {
+    background: none;
+    border: none;
+}

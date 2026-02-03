@@ -1,0 +1,83 @@
+﻿﻿
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Planet Integration Dialog</title>
+    <style>
+        .inputDiv {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="col grow">
+        <div class="inputDiv">
+            <label for="fName"><b>First Name</b></label>
+            <input id="firstName" type="text" placeholder="" data-bind="value:firstName" >
+        </div>
+        <div class="inputDiv">
+            <label for="lName"><b>Last Name</b></label>
+            <input id="lastName" type="text" placeholder="" data-bind="value:lastName">
+        </div>
+
+        <div class="inputDiv">
+            <label for="dateOfBirth"><b>Date Of Birth</b></label>
+            <div id="datePickerSample" data-bind="valueUpdate: 'afterkeydown'">
+            </div>
+        </div>
+        <div class="inputDiv">
+            <label for="gender"><b>Gender</b></label>
+            <select id="genderDropdown" data-bind="options: genderType,value:selectedGender"></select>
+        </div>
+        <div class="inputDiv">
+            <label for="nation"><b>Nationality</b></label>
+            <select id="countryDropdown" data-bind="options: countries,
+                    optionsText:'ShortName',
+                    optionsValue:'Isocode',
+                    optionCaption:'Select Nationality',
+                    value:selectedNationality">
+
+            </select>
+        </div>
+        <div class="inputDiv">
+            <label for="residence"><b>Country Residence</b></label>
+            <select id="residenceDropdown" data-bind="options: countriesRes,
+                    optionsText:'ShortName',
+                    optionsValue:'Isocode',
+                    optionCaption:'Select CountryResidence',
+                    value:selectedResident">
+
+            </select>
+        </div>
+        <div class="inputDiv">
+            <label for="ph"><b>
+               Phone Number</b></label>
+            <input id="phoneNumber" type="text" placeholder="" data-bind="value:phoneNumber">
+        </div>
+        <div class="inputDiv">
+            <label for="document"><b>Document Type</b></label>
+            <select id="DocDropdown" data-bind="options: doctype,value:selectedDocument"></select>
+        </div>
+        <div class="inputDiv">
+            <label for="docNum"><b>Document Number</b></label>
+            <input id="docNumber" type="text" placeholder="" data-bind="value:docNumber">
+        </div>
+        <div class="inputDiv">
+            <label for="Ph"><b>Document Expiry Date</b></label>
+            <div id="datePickerSamples" data-bind="valueUpdate: 'afterkeydown'">
+            </div>
+        </div>
+        <div class="inputDiv">
+            <label for="issue"><b>Issued By</b></label>
+            <select id="issueDropdown" data-bind="options: issueby,
+                    optionsText:'ShortName',
+                    optionsValue:'Isocode',
+                    optionCaption:'Issued By',
+                    value:selectedIssueBy">
+
+            </select>
+        </div>
+    </div>
+</body>
+</html>

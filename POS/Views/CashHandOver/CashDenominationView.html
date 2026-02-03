@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Cash Denomination</title>
+    <style>
+        #totalbar {
+            background-color: #000000;
+            width: 100%;
+            height: 120px;
+            position: fixed;
+            bottom: 0;
+          
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            font-size: 18px;
+            padding: 0 10px;
+            box-sizing: border-box;
+            z-index: 1;
+        }
+        #totaltext {
+            color: white;
+            font-size: 18px;
+            margin-left: 1372px;
+        }
+        #totalvalue {
+            color: white;
+            font-size: 24px;
+            margin-left: 1373px;
+        }
+
+        .marginTop8 {
+            margin-top: 8px;
+        }
+
+        .marginBottom8 {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="contains" id="container">
+        <div class="col grow">
+            <h2 class="marginTop8 marginBottom8"></h2>
+            <div class="standardGrid countingGrid">
+                <div class="listViewHeader">
+                    <div class="ratio2">
+                        <div class="h6" data-bind="resx: { textWithTooltip: 'string_4025' }" title="DENOMINATION">DENOMINATION</div>
+                    </div>
+                    <div class="ratio4 textRight">
+                        <div class="h6" data-bind="resx: { textWithTooltip: 'string_4026' }" title="QUANTITY">QUANTITY</div>
+                    </div>
+                    <div class="ratio4 textRight">
+                        <div class="h6" data-bind="resx: { textWithTooltip: 'string_4024' }" title="TOTAL">TOTAL</div>
+                    </div>
+                </div>
+                <!-- Container div for the data list -->
+                <div class="dataListContainer">
+                    <div class="listdata" style="height: 573px">
+                        <div class="scrollY" data-bind="foreach: denominations">
+                            <div class="row centerY height64 primaryPanelBackgroundColor denominationList">
+                                <!-- Denomination -->
+                                <div class="ratio2 col">
+                                    <div class="padLeft12 h3" data-bind="text: denominationName"></div>
+                                </div>
+                                <!-- Denomination quantity -->
+                                <div class="ratio4 textRight accentColor denominationBorder accentBorder" data-bind="click: $parent.CashDenominationDialogOpen.bind($parent,$data.denominationValue)">
+                                    <div class="h1 padRight12" data-bind="text: quantity"></div>
+                                </div>
+                                <!-- Denomination amount -->
+                                <div class="ratio4 textRight accentColor denominationBorder accentBorder" <!--data-bind="click: $parent.CashDenominationTotalDialogOpen.bind($parent, $data.denominationValue)"-->>
+                                    <div class="h1 padLeft12" data-bind="text: total"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="below bar" id="totalbar">
+            <div id="totaltext">Total</div>
+            <div id="totalvalue" data-bind="text:amountSum"></div>
+            <div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

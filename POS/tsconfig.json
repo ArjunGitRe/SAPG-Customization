@@ -1,0 +1,12 @@
+{
+  "extends": "./devDependencies/pos-tsconfig-base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "knockout": [
+        "Typings/knockout"
+      ]
+    },
+    "noImplicitAny": false
+  }
+}

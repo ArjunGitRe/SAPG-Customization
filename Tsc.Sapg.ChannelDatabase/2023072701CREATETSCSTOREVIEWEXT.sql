@@ -1,0 +1,7 @@
+CREATE VIEW [ext].[TSCSTOREVIEWEXT] AS
+(
+    SELECT * FROM [crt].[STOREVIEW] rct
+)
+GO
+
+

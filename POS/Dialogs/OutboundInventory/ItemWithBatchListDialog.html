@@ -1,0 +1,43 @@
+﻿﻿
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Planet Integration Dialog</title>
+    <style>
+        .inputDiv {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="col grow">
+        <div data-bind="foreach: lines">
+            <div class="itemContainer accentBackground marginRight12 marginBottom12 win-disposable win-itemcontainer win-container highContrastBorder"
+                 role="menuitem" aria-setsize="5" aria-posinset="1" aria-label="S" tabindex="0" style="min-width: 100%; max-width: 100%; min-height: auto;"
+                 data-bind="click: $parent.onItemCLick">
+                <div class="win-itembox col grow">
+                    <div class="win-item col grow">
+                        <div class="col grow pad12 padBottom0">
+                            <div class="row">
+                                <!--Used for adding icon to the tile  -->
+                                <!--<div class="row height32" data-bind="if: $parent.iconCssClassField"></div>-->
+                                <div class="marginRight12 row" style="height:50px;">
+                                    <div class="bottomLeft padBottom12">
+                                        <div class="h4 margin0">
+                                            <h5 data-bind="text: itemName"></h5>
+                                            <h5 data-bind="text: itemBatch"></h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</body>
+</html>

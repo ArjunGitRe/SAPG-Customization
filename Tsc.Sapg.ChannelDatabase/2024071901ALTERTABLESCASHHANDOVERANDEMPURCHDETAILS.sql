@@ -1,0 +1,34 @@
+﻿-- Check if column exists and add if it doesn't
+IF NOT EXISTS (
+    SELECT * 
+    FROM sys.columns 
+    WHERE object_id = OBJECT_ID('[ext].[TSCEMPPURCHDETAIL]') 
+    AND name = 'ROWVERSION'
+)
+BEGIN
+    ALTER TABLE [ext].[TSCEMPPURCHDETAIL]
+    ADD ROWVERSION [timestamp] NOT NULL;
+END
+
+IF NOT EXISTS (
+    SELECT * 
+    FROM sys.columns 
+    WHERE object_id = OBJECT_ID('[ext].[RETAILTRANSACTIONCASHHANDOVER]') 
+    AND name = 'ROWVERSION'
+)
+BEGIN
+    ALTER TABLE [ext].[RETAILTRANSACTIONCASHHANDOVER]
+    ADD ROWVERSION [timestamp] NOT NULL;
+END
+
+IF NOT EXISTS (
+    SELECT * 
+    FROM sys.columns 
+    WHERE object_id = OBJECT_ID('[ext].[RETAILTRANSACTIONCASHHANDOVERTRANS]') 
+    AND name = 'ROWVERSION'
+)
+BEGIN
+    ALTER TABLE [ext].[RETAILTRANSACTIONCASHHANDOVERTRANS]
+    ADD ROWVERSION [timestamp] NOT NULL;
+END
+

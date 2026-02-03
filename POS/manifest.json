@@ -1,0 +1,325 @@
+{
+  "$schema": "./devDependencies/schemas/manifestSchema.json",
+  "name": "TSC.SAPG.Commerce",
+  "publisher": "TSC",
+  "version": "1.0.1",
+  "minimumPosVersion": "9.32.0.0",
+  "description": "Commerce customization containing customer validation, zatca, resend, gifcards and Voucher etc",
+  "dependencies": [
+    {
+      "alias": "knockout",
+      "format": "amd",
+      "modulePath": "Libraries/knockout"
+    }
+  ],
+  "components": {
+    "extend": {
+      "requestHandlers": [
+        {
+          "name": "LoyaltyPointBalanceRequest",
+          "description": "For getting the balance point",
+          "modulePath": "RequestHandlerExtension/GetLoyaltyCardPointsBalanceOperationRequestHandler"
+        }
+      ],
+      "triggers": [
+        {
+          "triggerType": "ApplicationStart",
+          "modulePath": "Extend/Triggers/InitializeAppTrigger",
+          "name": "Initialize Trigger",
+          "description": "An application start trigger to initialize the Application."
+        },
+        {
+          "triggerType": "PreAddTenderLine",
+          "modulePath": "Triggers/PreAddTenderLineTrigger"
+        },
+        {
+          "triggerType": "PrePayment",
+          "modulePath": "Extend/Triggers/PrePaymentTrigger",
+          "name": "Payment Trigger",
+          "description": "An Apllication trigger before payment"
+        },
+        {
+          "triggerType": "PreOperation",
+          "modulePath": "Trigger/PreOperationTrigger",
+          "name": "Pre Operation Trigger",
+          "description": "An Apllication trigger before payment"
+        },
+        {
+          "triggerType": "PreUpdateInventoryAdjustmentDocumentAddedProductLine",
+          "modulePath": "Trigger/PreUpdateInventoryAdjustmentDocumentAddedProductLineTrigger",
+          "name": "Pre Inventory Adjustment Document Added ProductLine Trigger",
+          "description": "PreUpdateInventoryAdjustmentDocumentAddedProductLineTrigger"
+        },
+        {
+          "triggerType": "PreSaveStockCountJournal",
+          "modulePath": "Trigger/PreSaveStockCountJournalTrigger",
+          "name": "Pre Inventory Adjustment Document Added ProductLine Trigger",
+          "description": "PreUpdateInventoryAdjustmentDocumentAddedProductLineTrigger"
+        },
+        {
+          "triggerType": "PreProductSale",
+          "modulePath": "Trigger/PreProductSaleTrigger",
+          "name": "Pre Product Sale Trigger",
+          "description": "PreProductSaleTrigger"
+        },
+        {
+          "triggerType": "PostCustomerClear",
+          "modulePath": "Trigger/PostCustomerClearTrigger",
+          "name": "Post Customer Clear Trigger",
+          "description": " Trigger for Post Customer Clear"
+        },
+        {
+          "triggerType": "PostCustomerSet",
+          "modulePath": "Trigger/PostCustomerSetTrigger",
+          "name": "Post Customer Set Trigger",
+          "description": " Trigger for set pre customer"
+        },
+        {
+          "triggerType": "PrePayment",
+          "modulePath": "Trigger/PrePaymentTrigger"
+        },
+        {
+          "triggerType": "PostEndTransaction",
+          "modulePath": "Trigger/PostEndTransactionTrigger"
+        },
+        {
+          "triggerType": "PreEndTransaction",
+          "modulePath": "Trigger/PreEndTransactionTrigger",
+          "description": "To set the cart in a variable to access from post end trigger"
+        },
+        {
+          "triggerType": "PreCloseShift",
+          "modulePath": "Trigger/PreCloseShiftTrigger",
+          "description": "To set before shift closes"
+        }
+      ],
+      "views": {
+        "CartView": {
+          "linesGrid": {
+            "customColumn1": {
+              "modulePath": "CustomColumn/Cart/BatchColumnConfiguration",
+              "name": "Line wise batch",
+              "description": "To show the batch selected against line"
+            }
+          }
+        },
+        "CustomerAddEditView": {
+          "controlsConfig": {
+            "customControls": [
+              {
+                "name": "Customer Add/Edit",
+                "description": "Add aditional information details for customers creation",
+                "controlName": "CustomerAdditionInformationInput",
+                "htmlPath": "ViewExtensions/CustomerAdditionInformationInput/CustomerAdditionInformationInput.html",
+                "modulePath": "ViewExtensions/CustomerAdditionInformationInput/CustomerAdditionInformationInput"
+              }
+            ]
+          }
+        },
+        "CustomerDetailsView": {
+          "controlsConfig": {
+            "customControls": [
+              {
+                "name": "CustomerDetails",
+                "description": "Showing the additional information in customer details.",
+                "controlName": "CustomerAdditionInformationDetails",
+                "htmlPath": "ViewExtensions/CustomerAdditionInformationDetails/CustomerAdditionInformationDetails.html",
+                "modulePath": "ViewExtensions/CustomerAdditionInformationDetails/CustomerAdditionInformationDetails"
+              }
+            ]
+          }
+        },
+        "ShowJournalView": {
+          "appBarCommands": [
+            {
+              "name": "ShowJournalAppbar",
+              "description": "Appbar for planet csutomers in show journel.",
+              "modulePath": "AppbarExtension/ShowJournalPlanetAppBar"
+            },
+            {
+              "name": "Sales Report",
+              "description": "Printing a sales report",
+              "modulePath": "ViewExtensions/ReportDetails/SalesReportView"
+            },
+            {
+              "name": "ShowJournalPlanetViewAppbar",
+              "description": "Appbar for planet customers  view in show journel.",
+              "modulePath": "AppbarExtension/ShowJournalPlanewViewAppBar"
+            },
+            {
+              "name": "ShowJournalZatcaReSendAppBar",
+              "description": "AppBar for Resend the Zatca Transaction",
+              "modulePath": "AppbarExtension/ShowJournalZatcaReSendAppBar"
+            },
+            {
+              "name": "ShowJournalZatcaDetailsViewAppBar",
+              "description": "AppBar for view for zatca details",
+              "modulePath": "AppbarExtension/ShowJournalZatcaDetailsViewAppBar"
+            }
+          ]
+          
+        },
+        "StockCountDetailsView": {
+          "appBarCommands": [
+            {
+              "modulePath": "ViewExtensions/StockCount/AddBatchCommand",
+              "name": "Add batch",
+              "description": "Adding batch for stock count lines"
+            }
+          ]
+        }
+       
+      },
+      "header": {
+        "customPackingItems": [
+          {
+            "name": " CartAmountDuePackingItem",
+            "description": "An item showing amount due.",
+            "modulePath": "HeaderExtension/StoreInfo/ShowStoreInfo",
+            "htmlPath": "HeaderExtension/StoreInfo/ShowStoreInfo.html"
+          }
+        ]
+      }
+    },
+    "create": {
+      "operations": [
+        {
+          "name": "Default Customer",
+          "description": "Adding a default customer",
+          "operationId": "4001",
+          "operationRequestFactoryPath": "Operations/DefaultCustomer/AddDefaultCustomerOperationRequestFactory",
+          "operationRequestHandlerPath": "Operations/DefaultCustomer/AddDefaultCustomerOperationRequestHandler"
+        },
+        {
+          "name": "Planet Integration",
+          "description": "Tourist customer details",
+          "operationId": "4002",
+          "operationRequestFactoryPath": "Operations/PlanetIntegration/PlanetIntegrationOperationRequestFactory",
+          "operationRequestHandlerPath": "Operations/PlanetIntegration/PlanetIntegrationOperationRequestHandler"
+        },
+        {
+          "name": "Sms Validation",
+          "description": "Sms validation for affiliationcode",
+          "operationId": "4003",
+          "operationRequestFactoryPath": "Operations/LoyaltyDiscount/ValidateLoyaltyDiscountOtpOperationRequestFactory",
+          "operationRequestHandlerPath": "Operations/LoyaltyDiscount/ValidateLoyaltyDiscountOtpOperationRequestHandler"
+        },
+        {
+          "operationId": "4005",
+          "operationRequestFactoryPath": "Operations/CashHandOver/CashHandOverOperationFactory",
+          "operationRequestHandlerPath": "Operations/CashHandOver/CashHandOverOperationHandler"
+        },
+        {
+          "name": "Issue Loyaltycard",
+          "description": "Custom button to issue loyalty card",
+          "operationId": "4004",
+          "operationRequestFactoryPath": "Operations/IssueLoyltyCard/IssueLoyaltyOperationRequestFactory",
+          "operationRequestHandlerPath": "Operations/IssueLoyltyCard/IssueLoyaltyOperationRequestHandler"
+        },
+        {
+          "operationId": "4006",
+          "operationRequestFactoryPath": "Operations/StaffDiscount/StaffDiscountOperationRequestFactory",
+          "operationRequestHandlerPath": "Operations/StaffDiscount/StaffDiscountOperationRequestHandler"
+        },
+        {
+          "name": "Planet Customer Details",
+          "description": "Planet customers details view",
+          "operationId": "4007",
+          "operationRequestFactoryPath": "Operations/PlanetIntegrationDetails/PlanetIntegrationDetailsOperationRequestFactory",
+          "operationRequestHandlerPath": "Operations/PlanetIntegrationDetails/PlanetIntegrationDetailsOperationRequestHandler"
+        },
+        {
+          "name": "Sales Report Details",
+          "description": "Sales Reports",
+          "operationId": "4008",
+          "operationRequestFactoryPath": "Operations/SalesReport/SalesReportOperationRequestFactory",
+          "operationRequestHandlerPath": "Operations/SalesReport/SalesReportOperationRequestHandler"
+        },
+        {
+          "name": "Redeem Voucher",
+          "description": "Voucher redemption operation",
+          "operationId": "4009",
+          "operationRequestFactoryPath": "Operations/ThresholdVoucher/ThresholdVoucherOperationRequestFactory",
+          "operationRequestHandlerPath": "Operations/ThresholdVoucher/ThresholdVoucherOperationRequestHandler"
+        }
+      ],
+      "views": [
+        {
+          "name": "Payment method View",
+          "description": "The view showing the payment methods",
+          "pageName": "PaymentMethodView",
+          "phonePageName": "PaymentMethodView",
+          "viewDirectory": "Views/CashHandOver/",
+          "viewControllerPath": "Views/CashHandOver/PaymentMethodView"
+        },
+        {
+          "name": "Cash Denonination View",
+          "description": "The view showing the payment methods",
+          "pageName": "CashDenominationView",
+          "phonePageName": "CashDenominationView",
+          "viewDirectory": "Views/CashHandOver/",
+          "viewControllerPath": "Views/CashHandOver/CashDenominationView"
+        },
+        {
+          "name": "PlanetCustomersDetailsView",
+          "description": "Deatils view for planet customers",
+          "pageName": "PlanetCustomersDetailsView",
+          "viewControllerPath": "Views/PlanetCustomersDetailsView",
+          "viewDirectory": "Views/",
+          "phonePageName": "PlanetCustomersDetailsView",
+          "title": "PlanetCustomersDetailsView"
+        },
+        {
+          "name": "ZatcaTransactionDetailsView",
+          "description": "Zatca Details of transactions",
+          "pageName": "ZatcaTransactionDetailsView",
+          "viewControllerPath": "Views/ZatcaDetails/ZatcaTransactionDetailsView",
+          "viewDirectory": "Views/ZatcaDetails/",
+          "phonePageName": "ZatcaTransactionDetailsView",
+          "title": "ZatcaTransactionDetailsView"
+        }
+       
+      ],
+      "templatedDialogs": [
+        {
+          "name": "Planet Dialog",
+          "description": "Input planet customer details",
+          "modulePath": "Dialogs/PlanetIntegration/InputPlanetIntegrationDetailsDialog",
+          "htmlPath": "Dialogs/PlanetIntegration/InputPlanetIntegrationDetailsDialog.html"
+        },
+        {
+          "name": "Planet Details Dialog",
+          "description": "Viewing planet customer details",
+          "modulePath": "Dialogs/PlanetIntegration/ViewPlanetIntegrationCustomerDetailsDialog",
+          "htmlPath": "Dialogs/PlanetIntegration/ViewPlanetIntegrationCustomerDetailsDialog.html"
+        },
+        {
+          "name": "Outbound Inventory Batch",
+          "description": "Shows the item with batch no for outbound inventory",
+          "modulePath": "Dialogs/OutboundInventory/ItemWithBatchListDialog",
+          "htmlPath": "Dialogs/OutboundInventory/ItemWithBatchListDialog.html"
+        },
+        {
+          "name": "Display Loyalty Points",
+          "description": "Shows the loyalty points",
+          "modulePath": "Dialogs/LoyaltyPoints/DisplayLoyaltyPointsDialog",
+          "htmlPath": "Dialogs/LoyaltyPoints/DisplayLoyaltyPointsDialog.html"
+        },
+        {
+          "htmlPath": "Dialogs/CashHandOver/CashHandOverDialog.html",
+          "modulePath": "Dialogs/CashHandOver/CashHandOverDialog"
+        },
+        {
+          "htmlPath": "Dialogs/StaffDiscount/EmployeeDetailsDialog.html",
+          "modulePath": "Dialogs/StaffDiscount/EmployeeDetailsDialog"
+        },
+        {
+          "name": "Cancel Message dialog",
+          "description": "Shows Cancel Message dialog",
+          "modulePath": "Dialogs/PlanetIntegration/PlanetIntegrationCancelDialog",
+          "htmlPath": "Dialogs/PlanetIntegration/PlanetIntegrationCancelDialog.html"
+        }
+      ]
+    }
+  }
+}
